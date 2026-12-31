@@ -72,7 +72,7 @@ setInterval(tickWorld, 15000);
 /* ---------- Names and links ---------- */
 const enc = (s) => encodeURIComponent(s.trim()).replace(/-/g, "%2D").replace(/%20/g, "-");
 const dec = (s) => decodeURIComponent(s.replace(/-/g, "%20"));
-/** #from-Rafi, or #to-Amina--from-Rafi when it was made for one person. */
+/** #from-Name, or #to-Name--from-Name when it was made for one person. */
 function readLink() {
   const h = location.hash.slice(1), m = h.match(/^to-(.+?)(?:--from-(.+))?$/), f = h.match(/^from-(.+)$/);
   try { return { to: m ? dec(m[1]).slice(0, 24) : "", from: dec((m ? m[2] : f?.[1]) || "").slice(0, 24) }; } catch { return { to: "", from: "" }; }
