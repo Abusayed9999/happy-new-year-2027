@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="A New Year poster you print with fireworks. Six paper fireworks stand on a pink table under a white sheet with a giant blue Happy New Year title. Light one with a match and it goes off as flat red, yellow, green and blue ink on the sheet. Write a name on one shell to print it, then keep the finished poster.">
+<meta name="description" content="Light a firework and it prints on the sheet. Keep the poster you make.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<style>/*FONTS*/
+:root { --blue: #1b3fae; --red: #ee3124; --table: #ff9dbd; --ink: #17130f; --u: min(12.5vh, 11vw); }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); color-scheme: light; font: 500 1.0625rem/1.4 "Familjen Grotesk Variable", system-ui, sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#sheet { position: fixed; inset: 0 0 auto; width: 100%; }
+
+header { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1.1rem clamp(1rem, 2.6vw, 2.5rem) .6rem; background: #fff; }
+#note { margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+nav button, #poster button, #poster a { min-height: 2.75rem; margin: -.7rem 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--blue); cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+nav button:hover, #poster button:hover, #poster a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+#table { position: fixed; inset: auto 0 0; height: calc(var(--u) * 1.15 + 1.9rem); background: var(--table); }
+#rack { position: fixed; z-index: 2; inset: auto 0 0; display: flex; justify-content: space-between; margin: 0; padding: 0 clamp(1rem, 2.6vw, 2.5rem) .8rem; list-style: none; pointer-events: none; }
+#rack li { position: relative; flex: none; width: calc(var(--u) * var(--w)); height: calc(var(--u) * 2.75); margin-bottom: 1.5rem; pointer-events: auto; }
+#rack li > button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 92%; }
+#rack img, #rack svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#rack img { mask: linear-gradient(90deg, transparent, #000 7%, #000 94%, transparent), linear-gradient(#000 93%, transparent); mask-composite: intersect; }
+#rack svg { overflow: visible; }
+#rack li > span { position: absolute; top: 100%; left: 50%; translate: -50% 0; white-space: nowrap; font-weight: 700; }
+.cord { fill: none; stroke: var(--ink); stroke-width: .035; stroke-dasharray: 1; }
+.spark { visibility: hidden; }
+.spark path { fill: none; stroke: var(--red); stroke-width: .035; stroke-linecap: round; }
+.lit .spark { visibility: visible; }
+.kick > button { animation: kick .4s steps(5); }
+@keyframes kick { 20% { transform: scale(1.12, .84); } 50% { transform: scale(.94, 1.1) rotate(-3deg); } 75% { transform: rotate(2deg); } }
+.fine #rack li > button { cursor: none; }
+
+#label { position: absolute; left: 14%; right: 14%; top: 60%; height: 21%; margin: 0; display: grid; align-items: center; }
+#who { width: 100%; height: 100%; padding: 0; border: 0; background: none; text-align: center; color: var(--red); font: 400 calc(var(--u) * .2)/1 "Dela Gothic One", "Nirmala UI", system-ui, sans-serif; cursor: text; }
+#who::placeholder { color: #6f655a; opacity: 1; font-family: "Familjen Grotesk Variable", system-ui, sans-serif; font-weight: 600; font-size: max(13px, calc(var(--u) * .17)); }
+#who:focus { outline: 3px solid var(--blue); outline-offset: 0; }
+
+#match { position: fixed; z-index: 4; left: 0; top: 0; width: 0; height: 0; pointer-events: none; visibility: hidden; }
+#match.on { visibility: visible; }
+#match.move { transition: translate .15s steps(3); }
+#match > div { position: absolute; width: calc(var(--u) * .5); height: calc(var(--u) * 2.75); left: calc(var(--u) * -.25); top: calc(var(--u) * -.94); transform-origin: 50% 34%; rotate: -38deg; }
+#match img { width: 100%; height: 100%; }
+#match svg { position: absolute; width: calc(var(--u) * .42); left: calc(var(--u) * -.21); bottom: calc(var(--u) * -.1); overflow: visible; animation: flick .3s steps(1) infinite; transform-origin: 50% 90%; }
+@keyframes flick { 33% { transform: scale(.9, 1.12) rotate(5deg); } 66% { transform: scale(1.06, .92) rotate(-6deg); } }
+
+#poster { max-width: min(92vw, 70rem); padding: 1.25rem; border: 0; background: var(--table); color: var(--ink); }
+#poster::backdrop { background: var(--blue); }
+#poster img { display: block; max-width: 100%; max-height: 72vh; background: #fff; }
+#poster div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1rem; }
+#poster p { margin: 0; flex: 1 1 14rem; }
+#poster button, #poster a { margin: 0; display: inline-flex; align-items: center; color: var(--ink); }
+[hidden] { display: none !important; }
+
+@media (max-aspect-ratio: 21/20) {
+  :root { --u: min(11.5vh, 6.4rem); }
+  header { flex-direction: column; }
+  nav { gap: 0 .9rem; }
+  nav button { min-height: 2.5rem; margin: -.45rem 0; font-size: .95rem; }
+  #rack { overflow-x: auto; justify-content: flex-start; pointer-events: auto; scrollbar-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { #match svg, .kick > button { animation: none; } #match.move { transition: none; } }
+</style>
+</head>
+<body>
+<h1 class="sr">Happy New Year 2027</h1>
+<canvas id="sheet" aria-hidden="true"></canvas>
+<header>
+  <p id="note" role="status">Light a firework. It prints on the sheet.</p>
+  <nav>
+    <button id="send" type="button" hidden>Copy link</button>
+    <button id="keep" type="button" hidden>Keep poster</button>
+    <button id="fresh" type="button" hidden>Fresh sheet</button>
+    <button id="sound" type="button">Sound on</button>
+  </nav>
+</header>
+<div id="table"></div>
+<ul id="rack"></ul>
+<form id="label" autocomplete="off"><input id="who" maxlength="16" aria-label="Name to print" placeholder="Write a name" enterkeyhint="go"></form>
+<div id="match" aria-hidden="true"><div><img alt=""></div><svg viewBox="0 0 42 60"><path fill="#ee3124" d="M21 0C25 15 41 24 39 41A18 18 0 0 1 3 41C2 30 13 25 21 0Z"/><path fill="#ffcb05" d="M22 22C24 32 33 35 31 45A10 10 0 0 1 11 45C11 37 19 34 22 22Z"/></svg></div>
+<dialog id="poster" aria-label="Your poster">
+  <img alt="Your finished New Year poster">
+  <div><p>To save it, right-click the poster, or press and hold on a phone.</p><a id="download" download="happy-new-year-2027.png">Download</a><button id="close" type="button">Back to the table</button></div>
+</dialog>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="An interactive New Year greeting in 3D. Foil number balloons spelling 2027 float over a lake under a realistic cloudy sky while fireworks burst; scrolling moves from midnight through sunrise to full day. Visitors launch fireworks, spell a name in the sky, and hear New Year greetings from cities around the world.">
+<meta name="description" content="Light up the sky for someone, and scroll from midnight to the first day of 2027.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b1a">
+<style>/*FONTS*/
+:root { --night: #050b1a; --snow: #fff6ec; --dusk: #0b1f3a; --berry: #ff2f6d; --tide: #12c9bd; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--night); overflow-x: clip; }
+body { margin: 0; color: var(--snow); color-scheme: dark; font: 400 1.0625rem/1.55 "Onest Variable", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100lvh; opacity: 0; transition: opacity 1.2s; }
+.ready #sky { opacity: 1; }
+.flat { background: linear-gradient(#050b1a, #1d3c66) fixed; }
+
+header { position: fixed; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem); transition: color .6s; }
+#clock { font: 400 1.375rem/1 "Bagel Fat One", system-ui; font-variant-numeric: tabular-nums; }
+header::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -2.5rem; background: linear-gradient(rgb(4 12 28 / .5), transparent); pointer-events: none; }
+
+main { position: relative; z-index: 1; }
+section { min-height: 100svh; padding: 6rem clamp(1.25rem, 4vw, 3.5rem) clamp(1.75rem, 5vh, 3.5rem); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+section + section { margin-top: 55vh; }
+h1, h2 { font-family: "Bagel Fat One", system-ui, sans-serif; font-weight: 400; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(4.4rem, 10.2vw, 10.5rem); line-height: .88; letter-spacing: -.02em; }
+h1.long { font-size: clamp(2.75rem, 7vw, 7rem); line-height: .94; }
+h2 { font-size: clamp(2.5rem, 5.2vw, 5rem); line-height: .96; letter-spacing: -.012em; }
+p { margin: 0; max-width: 34rem; text-wrap: pretty; }
+
+.foot { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-top: 1.5rem; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+.act { min-height: 3.25rem; padding: .75rem 1.6rem; border: 0; border-radius: 2rem; background: var(--snow); color: var(--dusk); font-weight: 650; transition: background .2s, transform .12s; }
+.act:hover { background: #ffd23f; }
+.act:active { transform: scale(.96); }
+.quiet { min-height: 2.75rem; padding: .25rem 0; border: 0; background: none; font-weight: 550; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
+.quiet:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid #ffd23f; outline-offset: 4px; border-radius: .5rem; }
+.act:focus-visible { border-radius: 2rem; }
+
+.side { position: relative; width: min(100%, 35rem); }
+.side::before { content: ""; position: absolute; z-index: -1; inset: -7rem -9rem -7rem -12rem; background: radial-gradient(closest-side, rgb(4 12 28 / .74), rgb(4 12 28 / .52) 55%, transparent); }
+.side h2 + * { margin-top: 1.25rem; }
+#wish-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+label { display: block; font-weight: 550; }
+input { display: block; width: 100%; margin-top: .35rem; padding: .4rem 0 .5rem; border: 0; border-bottom: 3px solid var(--snow); border-radius: 0; background: none; color: inherit; font: 400 1.75rem/1.2 "Bagel Fat One", system-ui, sans-serif; }
+input::placeholder { color: #b4c6e4; opacity: 1; }
+input:focus { outline: 0; border-color: #ffd23f; }
+.closed { overflow: hidden; }
+.closed main, .closed #clock { visibility: hidden; }
+#door { position: fixed; z-index: 2; inset: auto 0 0; padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(1.75rem, 6vh, 4rem); }
+#door label { font-weight: 400; }
+#door input { max-width: 46rem; margin: .5rem 0 1.5rem; font-size: clamp(2.2rem, 6vw, 4.5rem); }
+.row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.note { min-height: 3.1em; margin-top: 1rem; }
+
+#cities { margin-top: 1.5rem; font: 400 clamp(1.3rem, 2.1vw, 1.9rem)/1.2 "Bagel Fat One", system-ui, sans-serif; }
+#cities button { padding: .16em 0; margin-right: .5em; border: 0; background: none; white-space: nowrap; }
+#cities button:hover { color: #ffd23f; }
+#cities button[aria-pressed="true"] { color: #ffd23f; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; }
+#cities .waiting { color: #9fbcf0; }
+
+#morning h2 { font-size: clamp(3rem, 9vw, 9rem); line-height: .9; }
+#morning p { font-size: 1.1875rem; font-weight: 500; }
+
+@media (max-width: 700px) {
+  .side::before { inset: -5rem -1.25rem -3rem; background: linear-gradient(transparent, rgb(4 12 28 / .55) 30%, rgb(4 12 28 / .55)); }
+  #cities { line-height: 1.1; }
+  .side h2 + * { margin-top: .75rem; }
+  #wish-form { gap: 1rem; margin-top: 1.25rem; }
+  #wish-form input { font-size: 1.4rem; }
+}
+@media (max-height: 640px) and (min-width: 700px) { section { padding-top: 4.5rem; } .note { min-height: 1.6em; } }
+</style>
+</head>
+<body class="closed">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <span id="clock" aria-hidden="true">12:00 am</span>
+  <button class="quiet" id="sound" type="button" aria-pressed="false">Turn sound on</button>
+</header>
+<form id="door" autocomplete="off">
+  <h2><label for="me">What’s your name?</label></h2>
+  <input id="me" name="me" maxlength="24" autocomplete="given-name" enterkeyhint="go" autofocus>
+  <div class="row"><button class="act" type="submit">Open</button><p id="door-note" role="status">It goes up in fireworks.</p></div>
+</form>
+<main inert>
+  <section id="midnight">
+    <h1 id="title">Happy New Year</h1>
+    <div class="foot">
+      <p id="lead">It’s midnight. Tap the sky, poke a balloon, then scroll to daylight.</p>
+      <div class="row"><button class="quiet" id="share" type="button">Copy link</button><button class="act" id="launch" type="button">Launch fireworks</button></div>
+    </div>
+  </section>
+  <section id="name">
+    <div class="side">
+      <h2>Put someone’s name in the sky</h2>
+      <p>Who did you think of at midnight? Spell them out in fireworks.</p>
+      <form id="wish-form" autocomplete="off">
+        <label for="to">Their name<input id="to" name="to" maxlength="24" placeholder="Amina"></label>
+        <label for="from">Your name<input id="from" name="from" maxlength="24" placeholder="Optional"></label>
+        <div class="row">
+          <button class="act" type="submit">Light it up</button>
+          <button class="quiet" id="copy" type="button" hidden>Copy their link</button>
+        </div>
+      </form>
+      <p class="note" id="wish-note" role="status"></p>
+    </div>
+  </section>
+  <section id="world">
+    <div class="side">
+      <h2>Midnight goes all the way round</h2>
+      <p id="reach"></p>
+      <div id="cities"></div>
+      <p class="note" id="city-note" role="status"></p>
+    </div>
+  </section>
+  <section id="morning">
+    <h2>Good morning, 2027</h2>
+    <div class="foot">
+      <p id="left"></p>
+      <button class="act" id="again" type="button">Back to midnight</button>
+    </div>
+  </section>
+</main>
+<script>/*APP*/</script>
+</body>
+</html>
